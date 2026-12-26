@@ -1,0 +1,35 @@
+{
+  "name": "Atles del Busseig",
+  "short_name": "Busseig",
+  "description": "Llocs d'immersió al mar, llacs, coves, derelictes i centres de busseig de tot el món.",
+  "start_url": "./?avvio=ca",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#031a2b",
+  "theme_color": "#04233a",
+  "icons": [
+    {
+      "src": "icone/icona-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icone/icona-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icone/icona-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icone/icona.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./",
+  "lang": "ca"
+}

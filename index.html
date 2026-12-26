@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlante delle Immersioni</title>
+<meta name="description" content="Atlante delle immersioni: siti in mare, laghi, grotte, cenote, relitti e centri di tutto il mondo, con condizioni del mare, vita marina e stagioni.">
+<meta name="theme-color" content="#04233a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Immersioni">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icone/icona.svg">
+<link rel="apple-touch-icon" href="icone/icona-180.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="stile.css?v=38">
+<!-- anteprima del link: la scrive strumenti/anteprima_link.py, non a mano -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlante delle Immersioni">
+<meta property="og:title" content="Atlante delle Immersioni">
+<meta property="og:description" content="Atlante delle immersioni: siti in mare, laghi, grotte, cenote, relitti e centri di tutto il mondo, con condizioni del mare, vita marina e stagioni.">
+<meta property="og:url" content="https://stefanokohtao.github.io/atlante-immersioni/">
+<meta property="og:image" content="https://stefanokohtao.github.io/atlante-immersioni/anteprima.jpg?i=e01ca800">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Atlante delle Immersioni: un globo notturno con i siti d&#x27;immersione di tutto il mondo, l&#x27;icona con maschera e boccaglio e il nome dell&#x27;atlante">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /anteprima del link -->
+</head>
+<body>
+<div id="app">
+  <aside id="pannello" aria-label="Ricerca e filtri" data-tr-aria="Ricerca e filtri">
+    <header>
+      <div class="titolo">
+        <img class="logo" src="icone/icona.svg?v=2" alt="" aria-hidden="true" width="42" height="42">
+        <div>
+          <h1 data-tr="Atlante delle Immersioni">Atlante delle Immersioni</h1>
+          <p class="sotto" data-tr="Per chi ama immergersi: mari, oceani, laghi, grotte e relitti">Per chi ama immergersi: mari, oceani, laghi, grotte e relitti</p>
+        </div>
+        <button id="chiudi-pannello" type="button" class="solo-telefono" aria-label="Chiudi" data-tr-aria="Chiudi">×</button>
+      </div>
+      <div class="testata-comandi">
+        <label class="lingua"><span class="nascosto" data-tr="Lingua">Lingua</span>
+          <select id="lingua"></select></label>
+        <button id="aa" type="button">Aa</button>
+      </div>
+    </header>
+
+    <nav class="linguette" role="tablist" aria-label="Sezioni" data-tr-aria="Sezioni">
+      <button id="tab-esplora" type="button" role="tab" aria-selected="true" aria-controls="vista-esplora" data-tr="Esplora">Esplora</button>
+      <button id="tab-stagioni" type="button" role="tab" aria-selected="false" aria-controls="vista-stagioni" data-tr="Quando andare">Quando andare</button>
+      <button id="tab-viaggio" type="button" role="tab" aria-selected="false" aria-controls="vista-viaggio" data-tr="Il mio diario">Il mio diario</button>
+      <button id="tab-sicurezza" type="button" role="tab" aria-selected="false" aria-controls="vista-sicurezza" data-tr="Sicurezza">Sicurezza</button>
+    </nav>
+
+    <section id="vista-esplora" class="vista" role="tabpanel" aria-labelledby="tab-esplora">
+      <label class="cerca"><span class="nascosto" data-tr="Cerca un sito, un relitto, un centro, un paese o un mare">Cerca un sito, un relitto, un centro, un paese o un mare</span>
+        <input id="cerca" type="search" autocomplete="off" placeholder="Cerca un sito, un relitto o una città…" data-tr-ph="Cerca un sito, un relitto o una città…"></label>
+      <div id="tipi" class="gettoni" role="group" aria-label="Che cosa mostrare" data-tr-aria="Che cosa mostrare"></div>
+      <details class="filtri">
+        <summary data-tr="Altri filtri">Altri filtri</summary>
+        <label><span data-tr="Paese">Paese</span> <select id="filtro-paese"><option value="" data-tr="Tutti">Tutti</option></select></label>
+        <label><span data-tr="Profondità minima">Profondità minima</span> <select id="filtro-prof">
+          <option value="0" data-tr="Qualsiasi">Qualsiasi</option><option value="10">10 m+</option><option value="20">20 m+</option><option value="30">30 m+</option><option value="40">40 m+</option></select></label>
+        <label><span data-tr="Livello di difficoltà">Livello di difficoltà</span> <select id="filtro-livello">
+          <option value="0" data-tr="Qualsiasi">Qualsiasi</option><option value="1" data-tr="Principiante">Principiante</option><option value="2" data-tr="Fino a Open Water">Fino a Open Water</option><option value="3" data-tr="Fino ad Avanzato">Fino ad Avanzato</option><option value="4" data-tr="Tutti i livelli indicati">Tutti i livelli indicati</option></select></label>
+        <label><span data-tr="I miei segni">I miei segni</span> <select id="filtro-segni">
+          <option value="" data-tr="Tutti">Tutti</option><option value="visto" data-tr="Ci sono stato">Ci sono stato</option><option value="voglio" data-tr="Voglio andarci">Voglio andarci</option><option value="note" data-tr="Con i miei appunti">Con i miei appunti</option></select></label>
+        <label><span data-tr="Affidabilità minima dei centri">Affidabilità minima dei centri</span> <select id="filtro-fiducia">
+          <option value="0" data-tr="Qualsiasi">Qualsiasi</option><option value="40">40+</option><option value="60">60+</option><option value="80">80+</option></select></label>
+        <label><span data-tr="Centri: didattica, tipo o specialità">Centri: didattica, tipo o specialità</span> <select id="filtro-centro"></select></label>
+        <label class="spunta"><input id="filtro-wiki" type="checkbox"> <span data-tr="Solo con voce di Wikipedia">Solo con voce di Wikipedia</span></label>
+        <label class="spunta"><input id="filtro-apnea" type="checkbox"> <span data-tr="Solo apnea">Solo apnea</span></label>
+        <label class="spunta"><input id="filtro-preferiti" type="checkbox"> <span data-tr="Solo i miei preferiti">Solo i miei preferiti</span></label>
+        <button id="vicino-a-me" type="button" class="bottone secondario vicino-a-me" data-tr="Immersioni vicino a me">Immersioni vicino a me</button>
+        <p id="vicino-stato" class="nota" aria-live="polite"></p>
+      </details>
+      <details class="filtri tempo" id="tempo">
+        <summary data-tr="Relitti nel tempo">Relitti nel tempo</summary>
+        <div id="tempo-barre" class="tempo-barre" role="group" aria-label="Relitti per decennio di affondamento" data-tr-aria="Relitti per decennio di affondamento"></div>
+        <label><span data-tr="Dal">Dal</span> <input id="tempo-dal" type="range" min="0" max="0" value="0"> <output id="tempo-dal-v" for="tempo-dal"></output></label>
+        <label><span data-tr="Al">Al</span> <input id="tempo-al" type="range" min="0" max="0" value="0"> <output id="tempo-al-v" for="tempo-al"></output></label>
+        <p id="tempo-stato" class="nota" aria-live="polite"></p>
+        <button id="tempo-tutti" type="button" class="bottone piccolo secondario" data-tr="Tutti gli anni">Tutti gli anni</button>
+      </details>
+      <p id="conto" class="conto" aria-live="polite"></p>
+      <ul id="elenco" class="elenco"></ul>
+      <button id="altri" type="button" class="bottone secondario" hidden data-tr="Mostra altri">Mostra altri</button>
+    </section>
+
+    <section id="vista-stagioni" class="vista" role="tabpanel" aria-labelledby="tab-stagioni" hidden>
+      <p data-tr="Scegli un animale e un mese: l'atlante mostra dove è stato osservato più spesso in quel mese, secondo le osservazioni raccolte da GBIF.">Scegli un animale e un mese: l'atlante mostra dove è stato osservato più spesso in quel mese, secondo le osservazioni raccolte da GBIF.</p>
+      <label class="riga-mese"><span data-tr="Mese">Mese</span> <select id="mese"></select></label>
+      <div id="animali" class="animali" role="group" aria-label="Animali" data-tr-aria="Animali"></div>
+      <div id="risultato-stagioni" aria-live="polite"></div>
+      <p class="nota" data-tr="Le osservazioni dipendono anche da dove ci sono più subacquei e ricercatori: sono un indizio, non una garanzia di incontro.">Le osservazioni dipendono anche da dove ci sono più subacquei e ricercatori: sono un indizio, non una garanzia di incontro.</p>
+    </section>
+
+    <section id="vista-viaggio" class="vista" role="tabpanel" aria-labelledby="tab-viaggio" hidden>
+      <div id="diario"></div>
+      <section id="ricordi" class="ricordi" aria-live="polite"></section>
+    </section>
+
+    <section id="vista-sicurezza" class="vista" role="tabpanel" aria-labelledby="tab-sicurezza" hidden>
+      <div id="sicurezza"></div>
+    </section>
+
+    <footer class="piede">
+      <button id="apri-giochi" type="button" class="bottone" data-tr="Giochi">Giochi</button>
+      <button id="apri-novita" type="button" class="bottone secondario apri-novita" data-tr="Novità" hidden>Novità</button>
+      <button id="apri-percorsi" type="button" class="bottone secondario" data-tr="Percorsi guidati" hidden>Percorsi guidati</button>
+      <button id="bottone-impostazioni" type="button" class="bottone secondario" data-tr="Impostazioni">Impostazioni</button>
+      <button id="bottone-info" type="button" class="bottone secondario" data-tr="Fonti e privacy">Fonti e privacy</button>
+    </footer>
+  </aside>
+
+  <main id="principale" tabindex="-1">
+    <div id="mappa" role="region" aria-label="Mappa del mondo" data-tr-aria="Mappa del mondo"></div>
+    <p id="mappa-errore" class="avviso" hidden></p>
+    <!-- Sul telefono qui sta sempre in vista la casella di ricerca (app.js la sposta dal pannello e la rimette quando lo schermo si allarga). -->
+    <div id="barra-telefono"></div>
+    <div class="comandi-mappa" id="comandi-mappa" role="group" aria-label="Sfondo della mappa" data-tr-aria="Sfondo della mappa">
+      <button type="button" id="apri-comandi" class="solo-telefono" aria-expanded="false" aria-controls="comandi-mappa"><span data-tr="Mappa">Mappa</span> ▾</button>
+      <button type="button" data-sfondo="sat" class="attivo" data-tr="Satellite">Satellite</button>
+      <button type="button" data-sfondo="carta" data-tr="Carta">Carta</button>
+      <button type="button" data-sfondo="fondali" data-tr="Fondali">Fondali</button>
+      <button type="button" id="globo" aria-pressed="true" data-tr="Globo">Globo</button>
+      <button type="button" id="musica" aria-pressed="false" aria-label="Musica" data-tr-aria="Musica">♪</button>
+    </div>
+    <button id="apri-pannello" type="button" class="solo-telefono" data-tr="Cerca e filtri">Cerca e filtri</button>
+    <p id="rete" class="rete" hidden data-tr="Senza rete: mappa e foto potrebbero mancare, i tuoi dati e le schede salvate restano.">Senza rete: mappa e foto potrebbero mancare, i tuoi dati e le schede salvate restano.</p>
+  </main>
+
+  <aside id="scheda" aria-label="Scheda" data-tr-aria="Scheda" hidden tabindex="-1">
+    <button id="chiudi-scheda" type="button" class="chiudi" aria-label="Chiudi la scheda" data-tr-aria="Chiudi la scheda">×</button>
+    <div id="scheda-corpo"></div>
+  </aside>
+
+  <div id="finestra" class="finestra" role="dialog" aria-modal="true" aria-labelledby="finestra-titolo" hidden>
+    <div class="finestra-foglio" tabindex="-1">
+      <div class="finestra-testa"><h2 id="finestra-titolo"></h2><button id="chiudi-finestra" type="button" class="chiudi" aria-label="Chiudi" data-tr-aria="Chiudi">×</button></div>
+      <div id="finestra-corpo"></div>
+    </div>
+  </div>
+  <div id="avviso" class="toast" role="status" aria-live="polite"></div>
+  <div id="caricamento" class="caricamento"><span data-tr="Carico l'atlante…">Carico l'atlante…</span></div>
+</div>
+<script src="lib/maplibre-gl.js"></script>
+<script src="logica.js?v=19"></script>
+<script src="lingue.js?v=51"></script>
+<script src="ricerca.js?v=2"></script>
+<script src="portami.js?v=3"></script>
+<script src="collegamenti.js?v=3"></script>
+<script src="affidabilita.js?v=2"></script>
+<script src="omonimi.js?v=1"></script>
+<script src="ponte.js?v=4"></script>
+<script src="posto.js?v=4"></script>
+<script src="vicino.js?v=2"></script>
+<script src="viaggio.js?v=1"></script>
+<script src="suoni.js?v=2"></script>
+<script src="giochi.js?v=19"></script>
+<script src="novita.js?v=7"></script>
+<script src="comunita.js?v=3"></script>
+<script src="musica.js?v=1"></script>
+<script src="elisione.js?v=2"></script>
+<script src="nomi_mappa.js?v=1"></script>
+<script src="ricordi.js?v=1"></script>
+<script src="avvertenze.js?v=1"></script>
+<script src="testo.js?v=1"></script>
+<script src="percorsi.js?v=2"></script>
+<script src="globo.js?v=1"></script>
+<script src="app.js?v=71"></script>
+</body>
+</html>

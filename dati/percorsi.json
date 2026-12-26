@@ -1,0 +1,517 @@
+{
+ "nota": "Percorsi guidati (percorsi.js, punto 50), scritti il 26/12/2026 con fonti aperte una per tappa; controllati da strumenti/percorsi.py. Mai i luoghi fragili né quelli dove immergersi è vietato.",
+ "percorsi": [
+  {
+   "id": "scapa-flow-flotta",
+   "ia": true,
+   "nome": {
+    "it": "Scapa Flow, la flotta affondata",
+    "en": "Scapa Flow, the sunken fleet",
+    "es": "Scapa Flow, la flota hundida",
+    "fr": "Scapa Flow, la flotte engloutie",
+    "ar": "سكابا فلو، الأسطول الغارق",
+    "zh": "斯卡帕湾：沉没的舰队",
+    "ru": "Скапа-Флоу: затопленный флот",
+    "ca": "Scapa Flow, la flota enfonsada"
+   },
+   "intro": {
+    "it": "Il 21 giugno 1919 la flotta tedesca internata a Scapa Flow, nelle Orcadi, si autoaffondò. Sette relitti sono rimasti sul fondo e dal 2001 sono monumenti protetti: si visitano senza danneggiarli e senza portare via niente. Acqua fredda e profonda: servono esperienza e un centro del posto. HMS Royal Oak e HMS Vanguard sono tombe di guerra: lì immergersi è vietato.",
+    "en": "On 21 June 1919 the German fleet interned at Scapa Flow, in Orkney, scuttled itself. Seven wrecks remain on the seabed and since 2001 they have been protected monuments: you may visit them without damaging them or taking anything away. Cold, deep water: you need experience and a local dive centre. HMS Royal Oak and HMS Vanguard are war graves: diving there is forbidden.",
+    "es": "El 21 de junio de 1919 la flota alemana internada en Scapa Flow, en las Orcadas, se hundió a sí misma. Siete pecios siguen en el fondo y desde 2001 son monumentos protegidos: se visitan sin dañarlos y sin llevarse nada. Agua fría y profunda: hacen falta experiencia y un centro local. El HMS Royal Oak y el HMS Vanguard son tumbas de guerra: allí está prohibido bucear.",
+    "fr": "Le 21 juin 1919, la flotte allemande internée à Scapa Flow, dans les Orcades, se saborda. Sept épaves sont restées au fond et, depuis 2001, ce sont des monuments protégés : on les visite sans les abîmer et sans rien emporter. Eau froide et profonde : il faut de l'expérience et un centre local. Le HMS Royal Oak et le HMS Vanguard sont des sépultures de guerre : il est interdit d'y plonger.",
+    "ar": "في 21 يونيو 1919 أغرق الأسطول الألماني المحتجز في سكابا فلو بجزر أوركني نفسه. بقيت سبع حطامات في القاع، وهي منذ 2001 معالم محمية: تُزار دون إتلافها ودون أخذ أي شيء منها. المياه باردة وعميقة: تحتاج إلى خبرة وإلى مركز غوص محلي. السفينتان HMS Royal Oak وHMS Vanguard مقبرتان حربيتان: الغوص فيهما ممنوع.",
+    "zh": "1919年6月21日，被扣押在奥克尼群岛斯卡帕湾的德国舰队自行凿沉。七艘沉船至今仍在海底，自2001年起列为受保护古迹：可以参观，但不得损坏，也不得带走任何东西。水冷且深：需要经验，并通过当地潜水中心前往。HMS Royal Oak 和 HMS Vanguard 是战争墓地，禁止在那里潜水。",
+    "ru": "21 июня 1919 года немецкий флот, интернированный в Скапа-Флоу на Оркнейских островах, затопил сам себя. Семь кораблей остались на дне и с 2001 года являются охраняемыми памятниками: их можно осматривать, не повреждая и ничего не унося. Вода холодная и глубокая: нужны опыт и местный дайв-центр. HMS Royal Oak и HMS Vanguard — военные захоронения: нырять там запрещено.",
+    "ca": "El 21 de juny de 1919 la flota alemanya internada a Scapa Flow, a les Òrcades, es va enfonsar ella mateixa. Set derelictes han quedat al fons i des del 2001 són monuments protegits: es visiten sense fer-hi malbé res i sense endur-se'n res. Aigua freda i fonda: calen experiència i un centre local. L'HMS Royal Oak i l'HMS Vanguard són tombes de guerra: allà està prohibit bussejar."
+   },
+   "tappe": [
+    {
+     "id": "on663869624",
+     "fonte": {
+      "nome": "Wikipedia: SMS Markgraf",
+      "url": "https://en.wikipedia.org/wiki/SMS_Markgraf"
+     },
+     "testo": {
+      "it": "Corazzata affondata il 21 giugno 1919 e mai recuperata: è uno dei relitti più visitati di Scapa Flow.",
+      "en": "Battleship sunk on 21 June 1919 and never raised: one of the most visited wrecks in Scapa Flow.",
+      "es": "Acorazado hundido el 21 de junio de 1919 y nunca reflotado: es uno de los pecios más visitados de Scapa Flow.",
+      "fr": "Cuirassé coulé le 21 juin 1919 et jamais renfloué : c'est l'une des épaves les plus visitées de Scapa Flow.",
+      "ar": "بارجة غرقت في 21 يونيو 1919 ولم تُنتشل قط، وهي من أكثر الحطامات زيارةً في سكابا فلو.",
+      "zh": "这艘战列舰于1919年6月21日沉没，从未被打捞，是斯卡帕湾最热门的沉船之一。",
+      "ru": "Линкор, затонувший 21 июня 1919 года и так и не поднятый: одно из самых посещаемых мест в Скапа-Флоу.",
+      "ca": "Cuirassat enfonsat el 21 de juny de 1919 i mai no reflotat: és un dels derelictes més visitats de Scapa Flow."
+     }
+    },
+    {
+     "id": "on663869632",
+     "fonte": {
+      "nome": "Wikipedia: SMS Kronprinz",
+      "url": "https://en.wikipedia.org/wiki/SMS_Kronprinz_(1914)"
+     },
+     "testo": {
+      "it": "Corazzata affondata lo stesso giorno, tra 12 e 38 m di profondità; si può visitare, ma non si porta via niente.",
+      "en": "Battleship sunk the same day, between 12 and 38 m deep; it can be visited, but nothing may be taken away.",
+      "es": "Acorazado hundido el mismo día, entre 12 y 38 m de profundidad; se puede visitar, pero no se puede llevar nada.",
+      "fr": "Cuirassé coulé le même jour, entre 12 et 38 m de profondeur ; on peut le visiter, mais on n'emporte rien.",
+      "ar": "بارجة غرقت في اليوم نفسه على عمق يتراوح بين 12 و38 م؛ يمكن زيارتها، لكن لا يجوز أخذ أي شيء منها.",
+      "zh": "这艘战列舰同一天沉没，深度在12至38米之间；可以参观，但不得带走任何东西。",
+      "ru": "Линкор, затонувший в тот же день, на глубине от 12 до 38 м; его можно осматривать, но ничего уносить нельзя.",
+      "ca": "Cuirassat enfonsat el mateix dia, entre 12 i 38 m de fondària; es pot visitar, però no s'hi pot agafar res."
+     }
+    },
+    {
+     "id": "on663869622",
+     "fonte": {
+      "nome": "Wikipedia: SMS König",
+      "url": "https://en.wikipedia.org/wiki/SMS_K%C3%B6nig"
+     },
+     "testo": {
+      "it": "Giace capovolta su un fondale di circa 40 m, con la chiglia a circa 20 m dalla superficie.",
+      "en": "It lies upside down on a seabed of about 40 m, with the keel about 20 m below the surface.",
+      "es": "Yace boca abajo sobre un fondo de unos 40 m, con la quilla a unos 20 m de la superficie.",
+      "fr": "Elle repose à l'envers sur un fond d'environ 40 m, la quille à environ 20 m de la surface.",
+      "ar": "ترقد مقلوبة على قاع يبلغ عمقه نحو 40 م، وعارضتها على بعد نحو 20 م من السطح.",
+      "zh": "它倒扣在约40米深的海底，龙骨距水面约20米。",
+      "ru": "Лежит вверх дном на глубине около 40 м, киль — примерно в 20 м от поверхности.",
+      "ca": "Jeu capgirat en un fons d'uns 40 m, amb la quilla a uns 20 m de la superfície."
+     }
+    },
+    {
+     "id": "on663869626",
+     "fonte": {
+      "nome": "Wikipedia: SMS Brummer",
+      "url": "https://en.wikipedia.org/wiki/SMS_Brummer"
+     },
+     "testo": {
+      "it": "Incrociatore posamine rimasto sul fondo a circa 36 m: è molto amato dai subacquei sportivi.",
+      "en": "Minelaying cruiser left on the seabed at about 36 m: it is very popular with recreational divers.",
+      "es": "Crucero minador que quedó en el fondo a unos 36 m: es muy apreciado por los buceadores deportivos.",
+      "fr": "Croiseur mouilleur de mines resté au fond à environ 36 m : il est très apprécié des plongeurs de loisir.",
+      "ar": "طراد زارع ألغام بقي في القاع على عمق نحو 36 م، ويحبه كثيرًا هواة الغوص.",
+      "zh": "这艘布雷巡洋舰沉在约36米深的海底，深受休闲潜水员喜爱。",
+      "ru": "Крейсер-минный заградитель лежит на дне на глубине около 36 м и очень популярен у дайверов-любителей.",
+      "ca": "Creuer posamines que va quedar al fons a uns 36 m: és molt apreciat pels bussejadors esportius."
+     }
+    },
+    {
+     "id": "on663869630",
+     "fonte": {
+      "nome": "Wikipedia: SMS Cöln (1916)",
+      "url": "https://en.wikipedia.org/wiki/SMS_C%C3%B6ln_(1916)"
+     },
+     "testo": {
+      "it": "Incrociatore varato nel 1916, affondato a 36 m e mai recuperato.",
+      "en": "Cruiser launched in 1916, sunk at 36 m and never salvaged.",
+      "es": "Crucero botado en 1916, hundido a 36 m y nunca recuperado.",
+      "fr": "Croiseur lancé en 1916, coulé à 36 m et jamais récupéré.",
+      "ar": "طراد أُطلق عام 1916، غرق على عمق 36 م ولم يُنتشل قط.",
+      "zh": "这艘巡洋舰于1916年下水，沉没在36米深处，从未被打捞。",
+      "ru": "Крейсер, спущенный на воду в 1916 году, затонул на глубине 36 м и так и не был поднят.",
+      "ca": "Creuer avarat el 1916, enfonsat a 36 m i mai no recuperat."
+     }
+    },
+    {
+     "id": "on663869628",
+     "fonte": {
+      "nome": "Wikipedia: SMS Dresden (1917)",
+      "url": "https://en.wikipedia.org/wiki/SMS_Dresden_(1917)"
+     },
+     "testo": {
+      "it": "Incrociatore che giace tra 25 e 38 m; i suoi cannoni sono in parte sepolti nel fango.",
+      "en": "Cruiser lying between 25 and 38 m; its guns are partly buried in the mud.",
+      "es": "Crucero que yace entre 25 y 38 m; sus cañones están en parte enterrados en el fango.",
+      "fr": "Croiseur reposant entre 25 et 38 m ; ses canons sont en partie enfouis dans la vase.",
+      "ar": "طراد يرقد على عمق بين 25 و38 م، ومدافعه مدفونة جزئيًا في الوحل.",
+      "zh": "这艘巡洋舰位于25至38米深处，舰炮部分埋在淤泥里。",
+      "ru": "Крейсер лежит на глубине от 25 до 38 м; его орудия частично ушли в ил.",
+      "ca": "Creuer que jeu entre 25 i 38 m; els seus canons són en part colgats al fang."
+     }
+    },
+    {
+     "id": "on663869619",
+     "fonte": {
+      "nome": "Wikipedia: SMS Karlsruhe (1916)",
+      "url": "https://en.wikipedia.org/wiki/SMS_Karlsruhe_(1916)"
+     },
+     "testo": {
+      "it": "Fu l'ultimo ad affondare quel giorno, alle 15:50; oggi giace a circa 25 m.",
+      "en": "It was the last to sink that day, at 3:50 pm; today it lies at about 25 m.",
+      "es": "Fue el último en hundirse ese día, a las 15:50; hoy yace a unos 25 m.",
+      "fr": "Ce fut le dernier à couler ce jour-là, à 15 h 50 ; il repose aujourd'hui à environ 25 m.",
+      "ar": "كان آخر سفينة تغرق ذلك اليوم، في الساعة 15:50، ويرقد اليوم على عمق نحو 25 م.",
+      "zh": "它是当天最后一艘沉没的军舰，时间为15:50；如今位于约25米深处。",
+      "ru": "Он затонул последним в тот день, в 15:50; сегодня лежит на глубине около 25 м.",
+      "ca": "Va ser l'últim a enfonsar-se aquell dia, a les 15.50; avui jeu a uns 25 m."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mar-rosso-relitti",
+   "ia": true,
+   "nome": {
+    "it": "Relitti del Mar Rosso del nord",
+    "en": "Wrecks of the northern Red Sea",
+    "es": "Pecios del norte del mar Rojo",
+    "fr": "Épaves du nord de la mer Rouge",
+    "ar": "حطامات شمال البحر الأحمر",
+    "zh": "红海北部沉船",
+    "ru": "Затонувшие суда северной части Красного моря",
+    "ca": "Derelictes del nord de la mar Roja"
+   },
+   "intro": {
+    "it": "Tra lo stretto di Gubal e la scogliera di Abu Nuhas giacciono navi di epoche diverse, dall'Ottocento agli anni Ottanta. Ci si arriva solo in barca, con un centro del posto.",
+    "en": "Between the Strait of Gubal and the Abu Nuhas reef lie ships from different eras, from the 19th century to the 1980s. They can only be reached by boat, with a local dive centre.",
+    "es": "Entre el estrecho de Gubal y el arrecife de Abu Nuhas yacen barcos de distintas épocas, del siglo XIX a los años ochenta. Solo se llega en barco, con un centro local.",
+    "fr": "Entre le détroit de Gubal et le récif d'Abu Nuhas reposent des navires de différentes époques, du XIXe siècle aux années 1980. On n'y accède qu'en bateau, avec un centre local.",
+    "ar": "بين مضيق جوبال وشعاب أبو نحاس ترقد سفن من عصور مختلفة، من القرن التاسع عشر إلى ثمانينيات القرن العشرين. لا يُوصل إليها إلا بالقارب، مع مركز غوص محلي.",
+    "zh": "在古巴尔海峡与阿布努哈斯礁之间，沉睡着不同年代的船只，从19世纪到20世纪80年代。只能乘船前往，并通过当地潜水中心安排。",
+    "ru": "Между проливом Губаль и рифом Абу-Нухас лежат суда разных эпох — от XIX века до 1980-х годов. Добраться до них можно только на лодке, с местным дайв-центром.",
+    "ca": "Entre l'estret de Gubal i l'escull d'Abu Nuhas hi jeuen vaixells de diferents èpoques, del segle XIX als anys vuitanta. Només s'hi arriba en vaixell, amb un centre local."
+   },
+   "tappe": [
+    {
+     "id": "on255316037",
+     "fonte": {
+      "nome": "Wikipedia: SS Thistlegorm",
+      "url": "https://en.wikipedia.org/wiki/SS_Thistlegorm"
+     },
+     "testo": {
+      "it": "Affondato da aerei tedeschi il 6 ottobre 1941: nelle stive si vedono ancora moto, locomotive e ali di aereo. Al massimo circa 30 m.",
+      "en": "Sunk by German aircraft on 6 October 1941: motorbikes, locomotives and aircraft wings can still be seen in the holds. About 30 m at most.",
+      "es": "Hundido por aviones alemanes el 6 de octubre de 1941: en las bodegas aún se ven motos, locomotoras y alas de avión. Como máximo, unos 30 m.",
+      "fr": "Coulé par des avions allemands le 6 octobre 1941 : on voit encore dans les cales des motos, des locomotives et des ailes d'avion. Environ 30 m au maximum.",
+      "ar": "أغرقته طائرات ألمانية في 6 أكتوبر 1941، وما زالت تُرى في عنابره دراجات نارية وقاطرات وأجنحة طائرات. أقصى عمق نحو 30 م.",
+      "zh": "1941年10月6日被德国飞机击沉：货舱里至今仍可看到摩托车、机车和飞机机翼。最深约30米。",
+      "ru": "Потоплен немецкими самолётами 6 октября 1941 года: в трюмах до сих пор видны мотоциклы, паровозы и крылья самолётов. Глубина — не больше 30 м.",
+      "ca": "Enfonsat per avions alemanys el 6 d'octubre de 1941: a les bodegues encara s'hi veuen motos, locomotores i ales d'avió. Com a màxim, uns 30 m."
+     }
+    },
+    {
+     "id": "on663869819",
+     "fonte": {
+      "nome": "Wikipedia: SS Dunraven",
+      "url": "https://en.wikipedia.org/wiki/SS_Dunraven"
+     },
+     "testo": {
+      "it": "Piroscafo che nel 1876 urtò una scogliera e si capovolse: lo scafo rovesciato, a circa 25 m, ha tre grandi squarci.",
+      "en": "Steamship that struck a reef in 1876 and capsized: the upturned hull, at about 25 m, has three large holes.",
+      "es": "Vapor que en 1876 chocó contra un arrecife y volcó: el casco invertido, a unos 25 m, tiene tres grandes boquetes.",
+      "fr": "Vapeur qui heurta un récif en 1876 et chavira : la coque retournée, à environ 25 m, présente trois grandes brèches.",
+      "ar": "سفينة بخارية اصطدمت بشعاب عام 1876 وانقلبت؛ وفي هيكلها المقلوب، على عمق نحو 25 م، ثلاث فتحات كبيرة.",
+      "zh": "这艘蒸汽船于1876年触礁倾覆：倒扣的船体位于约25米深处，上面有三个大破洞。",
+      "ru": "Пароход, который в 1876 году налетел на риф и перевернулся: в его перевёрнутом корпусе на глубине около 25 м — три большие пробоины.",
+      "ca": "Vapor que el 1876 va xocar amb un escull i va bolcar: el buc capgirat, a uns 25 m, té tres grans esvorancs."
+     }
+    },
+    {
+     "id": "on663869809",
+     "fonte": {
+      "nome": "Wikipedia: SS Carnatic",
+      "url": "https://en.wikipedia.org/wiki/SS_Carnatic"
+     },
+     "testo": {
+      "it": "Nel 1869 urtò la scogliera di Abu Nuhas e si spezzò in due; il relitto fu ritrovato nel 1984.",
+      "en": "In 1869 it struck the Abu Nuhas reef and broke in two; the wreck was rediscovered in 1984.",
+      "es": "En 1869 chocó contra el arrecife de Abu Nuhas y se partió en dos; el pecio fue redescubierto en 1984.",
+      "fr": "En 1869, il heurta le récif d'Abu Nuhas et se brisa en deux ; l'épave fut retrouvée en 1984.",
+      "ar": "اصطدمت عام 1869 بشعاب أبو نحاس وانشطرت نصفين، وعُثر على الحطام من جديد عام 1984.",
+      "zh": "1869年它撞上阿布努哈斯礁，断成两截；沉船于1984年被重新发现。",
+      "ru": "В 1869 году судно налетело на риф Абу-Нухас и раскололось надвое; обломки снова нашли в 1984 году.",
+      "ca": "El 1869 va xocar amb l'escull d'Abu Nuhas i es va partir en dos; el derelicte es va retrobar el 1984."
+     }
+    },
+    {
+     "id": "on663869812",
+     "fonte": {
+      "nome": "Wikipedia: Shaʽb Abu Nuḥas",
+      "url": "https://en.wikipedia.org/wiki/Sha%CA%BDb_Abu_Nu%C4%A7as"
+     },
+     "testo": {
+      "it": "Uno dei relitti sotto la scogliera di Abu Nuhas: affondò nel 1983.",
+      "en": "One of the wrecks beneath the Abu Nuhas reef: it sank in 1983.",
+      "es": "Uno de los pecios bajo el arrecife de Abu Nuhas: se hundió en 1983.",
+      "fr": "L'une des épaves au pied du récif d'Abu Nuhas : elle a coulé en 1983.",
+      "ar": "أحد الحطامات عند شعاب أبو نحاس، وقد غرق عام 1983.",
+      "zh": "阿布努哈斯礁下的沉船之一，于1983年沉没。",
+      "ru": "Одно из затонувших судов у рифа Абу-Нухас: оно затонуло в 1983 году.",
+      "ca": "Un dels derelictes sota l'escull d'Abu Nuhas: es va enfonsar el 1983."
+     }
+    },
+    {
+     "id": "on663869810",
+     "fonte": {
+      "nome": "Wikipedia: Shaʽb Abu Nuḥas",
+      "url": "https://en.wikipedia.org/wiki/Sha%CA%BDb_Abu_Nu%C4%A7as"
+     },
+     "testo": {
+      "it": "Affondato sulla stessa scogliera nel 1981.",
+      "en": "Sank on the same reef in 1981.",
+      "es": "Se hundió en el mismo arrecife en 1981.",
+      "fr": "A coulé sur le même récif en 1981.",
+      "ar": "غرق عند الشعاب نفسها عام 1981.",
+      "zh": "1981年在同一处礁石沉没。",
+      "ru": "Затонуло у того же рифа в 1981 году.",
+      "ca": "Es va enfonsar al mateix escull el 1981."
+     }
+    },
+    {
+     "id": "on663869811",
+     "fonte": {
+      "nome": "Wikipedia: Shaʽb Abu Nuḥas",
+      "url": "https://en.wikipedia.org/wiki/Sha%CA%BDb_Abu_Nu%C4%A7as"
+     },
+     "testo": {
+      "it": "Il più antico dei relitti recenti di Abu Nuhas: affondò nel 1978.",
+      "en": "The oldest of Abu Nuhas's recent wrecks: it sank in 1978.",
+      "es": "El más antiguo de los pecios recientes de Abu Nuhas: se hundió en 1978.",
+      "fr": "La plus ancienne des épaves récentes d'Abu Nuhas : elle a coulé en 1978.",
+      "ar": "أقدم الحطامات الحديثة في أبو نحاس، وقد غرق عام 1978.",
+      "zh": "阿布努哈斯近代沉船中最早的一艘，于1978年沉没。",
+      "ru": "Самое старое из недавних затонувших судов Абу-Нухаса: оно затонуло в 1978 году.",
+      "ca": "El més antic dels derelictes recents d'Abu Nuhas: es va enfonsar el 1978."
+     }
+    },
+    {
+     "id": "Q136992590",
+     "fonte": {
+      "nome": "Divernet: The Kingston",
+      "url": "https://divernet.com/digital-issue/the-kingston/"
+     },
+     "testo": {
+      "it": "Piroscafo costruito nel 1871 e chiamato per errore «Sarah H»: nel 1881 urtò Shag Rock. È poco profondo, da circa 4 a 15 m.",
+      "en": "Steamship built in 1871 and mistakenly called “Sarah H”: in 1881 it struck Shag Rock. It is shallow, from about 4 to 15 m.",
+      "es": "Vapor construido en 1871 y llamado por error «Sarah H»: en 1881 chocó contra Shag Rock. Es poco profundo, de unos 4 a 15 m.",
+      "fr": "Vapeur construit en 1871 et appelé par erreur « Sarah H » : en 1881, il heurta Shag Rock. Il est peu profond, d'environ 4 à 15 m.",
+      "ar": "سفينة بخارية بُنيت عام 1871 وسُمّيت خطأً «Sarah H»، اصطدمت عام 1881 بصخرة شاغ روك. حطامها قليل العمق، من نحو 4 إلى 15 م.",
+      "zh": "这艘蒸汽船建于1871年，曾被误称为「Sarah H」；1881年撞上沙格礁。沉船较浅，约4至15米。",
+      "ru": "Пароход, построенный в 1871 году и по ошибке названный «Sarah H»: в 1881 году он налетел на скалу Шаг-Рок. Лежит неглубоко, примерно от 4 до 15 м.",
+      "ca": "Vapor construït el 1871 i anomenat per error «Sarah H»: el 1881 va xocar amb Shag Rock. És poc fondo, d'uns 4 a 15 m."
+     }
+    }
+   ]
+  },
+  {
+   "id": "illes-medes",
+   "ia": true,
+   "nome": {
+    "it": "Isole Medes, la riserva marina",
+    "en": "Medes Islands, the marine reserve",
+    "es": "Islas Medas, la reserva marina",
+    "fr": "Îles Medes, la réserve marine",
+    "ar": "جزر ميدس، المحمية البحرية",
+    "zh": "梅德斯群岛海洋保护区",
+    "ru": "Острова Медес: морской заповедник",
+    "ca": "Illes Medes, la reserva marina"
+   },
+   "intro": {
+    "it": "Davanti all'Estartit, in Catalogna, le Isole Medes sono protette dal 1983 e dal 2010 fanno parte del Parco naturale del Montgrí, delle Isole Medes e del Baix Ter. Ogni immersione richiede un permesso, attraverso un centro autorizzato, e c'è un limite giornaliero.",
+    "en": "Off L'Estartit, in Catalonia, the Medes Islands have been protected since 1983 and since 2010 have been part of the Montgrí, Medes Islands and Baix Ter Natural Park. Every dive requires a permit through an authorised centre, and there is a daily limit.",
+    "es": "Frente a L'Estartit, en Cataluña, las islas Medas están protegidas desde 1983 y desde 2010 forman parte del Parque Natural del Montgrí, las Islas Medas y el Bajo Ter. Cada inmersión requiere un permiso a través de un centro autorizado, y hay un límite diario.",
+    "fr": "Au large de L'Estartit, en Catalogne, les îles Medes sont protégées depuis 1983 et font partie depuis 2010 du parc naturel du Montgrí, des îles Medes et du Baix Ter. Chaque plongée demande une autorisation, par un centre agréé, et il y a une limite par jour.",
+    "ar": "قبالة إستارتيت في كتالونيا، جزر ميدس محمية منذ 1983، وهي منذ 2010 جزء من متنزه مونتغري وجزر ميدس وباش تير الطبيعي. كل غوصة تحتاج إلى تصريح عبر مركز معتمد، وهناك حد يومي.",
+    "zh": "梅德斯群岛位于加泰罗尼亚埃斯塔蒂特近海，自1983年起受保护，2010年起成为蒙特格里、梅德斯群岛和下特尔自然公园的一部分。每次潜水都须通过授权潜水中心申请许可，并有每日上限。",
+    "ru": "Острова Медес у Эстартита в Каталонии охраняются с 1983 года, а с 2010 года входят в природный парк Монгри, островов Медес и Нижнего Тера. Для каждого погружения нужно разрешение через аккредитованный центр, и есть дневной лимит.",
+    "ca": "Davant de l'Estartit, a Catalunya, les illes Medes estan protegides des del 1983 i des del 2010 formen part del Parc Natural del Montgrí, les Illes Medes i el Baix Ter. Cada immersió requereix un permís a través d'un centre autoritzat, i hi ha un límit diari."
+   },
+   "tappe": [
+    {
+     "id": "on791018574",
+     "fonte": {
+      "nome": "Wikipedia: Illes Medes",
+      "url": "https://en.wikipedia.org/wiki/Illes_Medes"
+     },
+     "testo": {
+      "it": "Punto d'immersione noto per la sua galleria sottomarina.",
+      "en": "Dive site known for its underwater tunnel.",
+      "es": "Punto de inmersión conocido por su túnel submarino.",
+      "fr": "Site de plongée connu pour son tunnel sous-marin.",
+      "ar": "موقع غوص معروف بنفقه تحت الماء.",
+      "zh": "以水下隧道闻名的潜点。",
+      "ru": "Место для погружений, известное подводным туннелем.",
+      "ca": "Punt d'immersió conegut pel seu túnel submarí."
+     }
+    },
+    {
+     "id": "on791018624",
+     "fonte": {
+      "nome": "Wikipedia: Illes Medes",
+      "url": "https://en.wikipedia.org/wiki/Illes_Medes"
+     },
+     "testo": {
+      "it": "Il Dofí, conosciuto per le sue grotte.",
+      "en": "The Dofí, known for its caves.",
+      "es": "El Dofí, conocido por sus cuevas.",
+      "fr": "Le Dofí, connu pour ses grottes.",
+      "ar": "موقع دوفي، المعروف بكهوفه.",
+      "zh": "多菲潜点，以洞穴闻名。",
+      "ru": "Дофи — место, известное своими гротами.",
+      "ca": "El Dofí, conegut per les seves coves."
+     }
+    },
+    {
+     "id": "on791018601",
+     "fonte": {
+      "nome": "Wikipedia: Illes Medes",
+      "url": "https://en.wikipedia.org/wiki/Illes_Medes"
+     },
+     "testo": {
+      "it": "Uno dei punti d'immersione delle Medes citati più spesso.",
+      "en": "One of the most often mentioned dive sites in the Medes.",
+      "es": "Uno de los puntos de inmersión de las Medas que más se citan.",
+      "fr": "L'un des sites de plongée des Medes les plus souvent cités.",
+      "ar": "أحد مواقع الغوص في جزر ميدس الأكثر ذكرًا.",
+      "zh": "梅德斯群岛最常被提到的潜点之一。",
+      "ru": "Одно из самых упоминаемых мест для погружений на Медес.",
+      "ca": "Un dels punts d'immersió de les Medes que més se citen."
+     }
+    },
+    {
+     "id": "on791018619",
+     "fonte": {
+      "nome": "Viquipèdia: Illes Medes",
+      "url": "https://ca.wikipedia.org/wiki/Illes_Medes"
+     },
+     "testo": {
+      "it": "Isolotto dell'arcipelago delle Medes, dentro la zona protetta.",
+      "en": "Islet of the Medes archipelago, inside the protected area.",
+      "es": "Islote del archipiélago de las Medas, dentro de la zona protegida.",
+      "fr": "Îlot de l'archipel des Medes, à l'intérieur de la zone protégée.",
+      "ar": "جزيرة صغيرة من أرخبيل ميدس، داخل المنطقة المحمية.",
+      "zh": "梅德斯群岛中的小岛，位于保护区内。",
+      "ru": "Островок архипелага Медес в пределах охраняемой зоны.",
+      "ca": "Illot de l'arxipèlag de les Medes, dins la zona protegida."
+     }
+    },
+    {
+     "id": "on791018578",
+     "fonte": {
+      "nome": "Viquipèdia: Illes Medes",
+      "url": "https://ca.wikipedia.org/wiki/Illes_Medes"
+     },
+     "testo": {
+      "it": "Altro isolotto delle Medes, dove valgono le regole della riserva.",
+      "en": "Another Medes islet, where the reserve's rules apply.",
+      "es": "Otro islote de las Medas, donde rigen las normas de la reserva.",
+      "fr": "Un autre îlot des Medes, où s'appliquent les règles de la réserve.",
+      "ar": "جزيرة صغيرة أخرى من جزر ميدس، تسري فيها قواعد المحمية.",
+      "zh": "梅德斯群岛的另一座小岛，适用保护区的规定。",
+      "ru": "Ещё один островок Медес, где действуют правила заповедника.",
+      "ca": "Un altre illot de les Medes, on valen les normes de la reserva."
+     }
+    }
+   ]
+  },
+  {
+   "id": "cenote-tulum",
+   "ia": true,
+   "nome": {
+    "it": "Cenote intorno a Tulum",
+    "en": "Cenotes around Tulum",
+    "es": "Cenotes alrededor de Tulum",
+    "fr": "Cénotes autour de Tulum",
+    "ar": "السينوتات حول تولوم",
+    "zh": "图卢姆周边的天然井",
+    "ru": "Сеноты вокруг Тулума",
+    "ca": "Cenots al voltant de Tulum"
+   },
+   "intro": {
+    "it": "Nella Riviera Maya, in Messico, i cenote sono pozzi d'acqua dolce che si aprono su grotte allagate. Prima di entrare chiedi a un centro quale brevetto serve e immergiti con una guida.",
+    "en": "In Mexico's Riviera Maya, cenotes are freshwater sinkholes that open onto flooded caves. Before going in, ask a dive centre which certification you need and dive with a guide.",
+    "es": "En la Riviera Maya, en México, los cenotes son pozos de agua dulce que se abren a cuevas inundadas. Antes de entrar, pregunta en un centro qué titulación hace falta y bucea con un guía.",
+    "fr": "Sur la Riviera Maya, au Mexique, les cénotes sont des puits d'eau douce qui ouvrent sur des grottes inondées. Avant d'y entrer, demandez à un centre quel brevet il faut et plongez avec un guide.",
+    "ar": "في ريفييرا مايا بالمكسيك، السينوتات آبار من المياه العذبة تنفتح على كهوف مغمورة. قبل الدخول اسأل مركز غوص عن الشهادة المطلوبة، وغُص مع مرشد.",
+    "zh": "在墨西哥玛雅海岸，天然井是通向水下洞穴的淡水竖井。下水前请向潜水中心询问需要哪种潜水证书，并在向导陪同下潜水。",
+    "ru": "На Ривьере-Майя в Мексике сеноты — это колодцы с пресной водой, ведущие в затопленные пещеры. Прежде чем нырять, узнайте в дайв-центре, какой нужен сертификат, и погружайтесь с гидом.",
+    "ca": "A la Riviera Maya, a Mèxic, els cenots són pous d'aigua dolça que s'obren a coves inundades. Abans d'entrar-hi, pregunta a un centre quina titulació cal i busseja amb un guia."
+   },
+   "tappe": [
+    {
+     "id": "Q87605283",
+     "fonte": {
+      "nome": "Best Cenote Dives: Angelita",
+      "url": "https://bestcenotedives.com/angelita-cenote-mexico-hydrogen-sulfide/"
+     },
+     "testo": {
+      "it": "Verso i 30 m uno strato bianco di acido solfidrico sembra una nuvola sott'acqua.",
+      "en": "At about 30 m a white layer of hydrogen sulphide looks like an underwater cloud.",
+      "es": "Hacia los 30 m, una capa blanca de ácido sulfhídrico parece una nube bajo el agua.",
+      "fr": "Vers 30 m, une couche blanche d'hydrogène sulfuré ressemble à un nuage sous l'eau.",
+      "ar": "على عمق نحو 30 م تبدو طبقة بيضاء من كبريتيد الهيدروجين كأنها غيمة تحت الماء.",
+      "zh": "在约30米深处，一层白色的硫化氢看起来像水下的云。",
+      "ru": "На глубине около 30 м белый слой сероводорода похож на подводное облако.",
+      "ca": "Cap als 30 m, una capa blanca d'àcid sulfhídric sembla un núvol sota l'aigua."
+     }
+    },
+    {
+     "id": "Q114645553",
+     "fonte": {
+      "nome": "Wikidata: Cenote Calimba",
+      "url": "https://www.wikidata.org/wiki/Q114645553"
+     },
+     "testo": {
+      "it": "Detto anche Kalimba: profondità verticale di circa 12 m.",
+      "en": "Also called Kalimba: vertical depth of about 12 m.",
+      "es": "También llamado Kalimba: profundidad vertical de unos 12 m.",
+      "fr": "Aussi appelé Kalimba : profondeur verticale d'environ 12 m.",
+      "ar": "يُسمّى أيضًا كاليمبا، وعمقه الرأسي نحو 12 م.",
+      "zh": "又名 Kalimba，垂直深度约12米。",
+      "ru": "Также называется Калимба; вертикальная глубина — около 12 м.",
+      "ca": "També anomenat Kalimba: fondària vertical d'uns 12 m."
+     }
+    },
+    {
+     "id": "Q114646230",
+     "fonte": {
+      "nome": "Wikidata: Cenote Car Wash",
+      "url": "https://www.wikidata.org/wiki/Q114646230"
+     },
+     "testo": {
+      "it": "Chiamato anche Aktun Ha: profondità verticale di circa 7 m.",
+      "en": "Also called Aktun Ha: vertical depth of about 7 m.",
+      "es": "También llamado Aktun Ha: profundidad vertical de unos 7 m.",
+      "fr": "Aussi appelé Aktun Ha : profondeur verticale d'environ 7 m.",
+      "ar": "يُسمّى أيضًا أكتون ها، وعمقه الرأسي نحو 7 م.",
+      "zh": "又名 Aktun Ha，垂直深度约7米。",
+      "ru": "Также называется Актун-Ха; вертикальная глубина — около 7 м.",
+      "ca": "També anomenat Aktun Ha: fondària vertical d'uns 7 m."
+     }
+    },
+    {
+     "id": "Q49755235",
+     "fonte": {
+      "nome": "Wikidata: Cenote Xunaan-Ha",
+      "url": "https://www.wikidata.org/wiki/Q49755235"
+     },
+     "testo": {
+      "it": "Il suo nome vuol dire «dea dell'acqua»: profondità verticale di circa 9 m.",
+      "en": "Its name means “goddess of water”: vertical depth of about 9 m.",
+      "es": "Su nombre significa «diosa del agua»: profundidad vertical de unos 9 m.",
+      "fr": "Son nom signifie « déesse de l'eau » : profondeur verticale d'environ 9 m.",
+      "ar": "اسمه يعني «إلهة الماء»، وعمقه الرأسي نحو 9 م.",
+      "zh": "名字意为「水之女神」，垂直深度约9米。",
+      "ru": "Его название означает «богиня воды»; вертикальная глубина — около 9 м.",
+      "ca": "El seu nom vol dir «deessa de l'aigua»: fondària vertical d'uns 9 m."
+     }
+    },
+    {
+     "id": "Q114645033",
+     "fonte": {
+      "nome": "Wikidata: Cenote Tajma Ha",
+      "url": "https://www.wikidata.org/wiki/Q114645033"
+     },
+     "testo": {
+      "it": "Detto anche «acqua nascosta»: profondità verticale di circa 15 m.",
+      "en": "Also called “hidden water”: vertical depth of about 15 m.",
+      "es": "También llamado «agua escondida»: profundidad vertical de unos 15 m.",
+      "fr": "Aussi appelé « eau cachée » : profondeur verticale d'environ 15 m.",
+      "ar": "يُسمّى أيضًا «الماء المخفي»، وعمقه الرأسي نحو 15 م.",
+      "zh": "又名「隐藏之水」，垂直深度约15米。",
+      "ru": "Также называется «скрытая вода»; вертикальная глубина — около 15 м.",
+      "ca": "També anomenat «aigua amagada»: fondària vertical d'uns 15 m."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,479 @@
+:root{
+  --fondo:#031a2b; --pannello:#062a42ee; --pannello-pieno:#062a42; --riga:#0d3d5c; --testo:#e8f7ff; --tenue:#9cc2d8;
+  --acqua:#36c5f0; --oro:#ffd58a; /* --oro: il colore «oro» dei pezzi comuni del Metodo (giochi, novità); qui è la sabbia */ --corallo:#ff6b8b; --sabbia:#ffd58a; --verde:#7bd88f; --rosso:#ff7a7a; --giallo:#ffd166;
+  --raggio:14px; --ombra:0 10px 30px #0008; --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --larghezza-pannello:380px; --larghezza-scheda:420px;
+  /* carattere proprio dell'atlante (LINEE-GUIDA §6, 26/12/2026): Comfortaa, tondo come le bolle; ha il cirillico. Arabo e cinese: carattere di sistema */
+  --font-titoli:"Comfortaa",var(--font); --font-menu:"Comfortaa",var(--font);
+}
+:root.chiaro{
+  --fondo:#e9f5fb; --pannello:#ffffffee; --pannello-pieno:#ffffff; --riga:#cfe5f1; --testo:#06283d; --tenue:#41657a;
+  --acqua:#0a7fb0; --oro:#9a6a00; --corallo:#c8264d; --sabbia:#8a5a00; --verde:#1d7a35; --rosso:#b3261e; --giallo:#8a6100; --ombra:0 8px 24px #0003;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fondo);color:var(--testo);font:1rem/1.45 var(--font)}
+button,select,input,textarea{font:inherit;color:inherit}
+a{color:var(--acqua)}
+.nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--sabbia);outline-offset:2px;border-radius:6px}
+#app{position:fixed;inset:0}
+#principale{position:absolute;inset:0}
+#mappa{position:absolute;inset:0}
+.avviso{position:absolute;left:50%;top:40%;transform:translateX(-50%);background:var(--pannello-pieno);padding:16px 20px;border-radius:var(--raggio);max-width:420px}
+
+/* pannello di sinistra */
+#pannello{position:absolute;z-index:5;left:12px;top:12px;bottom:12px;width:var(--larghezza-pannello);background:var(--pannello);backdrop-filter:blur(10px);
+  border:1px solid var(--riga);border-radius:var(--raggio);box-shadow:var(--ombra);display:flex;flex-direction:column;overflow:hidden}
+#pannello header{padding:14px 16px 8px;display:flex;flex-direction:column;gap:8px}
+.titolo{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;flex:none}
+/* Comfortaa (licenza OFL, lib/caratteri): titoli, bottoni e menu (LINEE-GUIDA §6). I testi lunghi restano nel carattere di sistema. */
+@font-face{font-family:"Comfortaa";src:url("lib/caratteri/Comfortaa.ttf") format("truetype");font-weight:300 700;font-style:normal;font-display:swap}
+h1{margin:0;font-size:1.4667rem;font-family:var(--font-titoli)}
+#scheda h2,#finestra-titolo,.blocco>h3{font-family:var(--font-titoli)}
+button,select,summary,.bottone,[role="tab"]{font-family:var(--font-menu)}
+.sotto{margin:0;color:var(--tenue);font-size:0.8667rem}
+.lingua select{width:100%}
+select,input[type=search],input[type=text],input[type=number],input[type=date],textarea{background:var(--fondo);border:1px solid var(--riga);border-radius:10px;padding:8px 10px;min-height:40px}
+textarea{width:100%;min-height:90px}
+.linguette{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--riga)}
+.linguette button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;color:var(--tenue);cursor:pointer;font-weight:600;font-size:0.8667rem}
+.linguette button[aria-selected=true]{color:var(--testo);border-bottom-color:var(--acqua)}
+.vista{flex:1;overflow:auto;padding:12px 16px}
+.cerca input{width:100%}
+.gettoni{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.gettone{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--riga);background:transparent;border-radius:999px;padding:6px 10px;cursor:pointer;font-size:0.8667rem;min-height:36px}
+.gettone[aria-pressed=true]{background:var(--riga);border-color:var(--acqua)}
+.gettone .pallino{width:10px;height:10px;border-radius:50%}
+.gettone small{color:var(--tenue)}
+.filtri{margin:6px 0 10px;border:1px solid var(--riga);border-radius:10px;padding:8px 10px}
+.filtri summary{cursor:pointer;font-weight:600}
+.filtri label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+.filtri label.spunta{justify-content:flex-start}
+.conto{color:var(--tenue);font-size:0.8667rem;margin:6px 0}
+.elenco{list-style:none;margin:0;padding:0}
+.elenco li button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--riga);padding:9px 4px;cursor:pointer}
+@media (hover: hover){.elenco li button:hover{background:#ffffff0d}}
+.elenco .icona{font-size:1.3333rem;width:28px;text-align:center}
+.elenco b{display:block}
+.elenco small{color:var(--tenue)}
+.bottone{background:var(--acqua);color:#022033;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.bottone.secondario{background:transparent;color:var(--testo);border:1px solid var(--riga)}
+.bottone.piccolo{padding:5px 10px;min-height:32px;font-size:0.8667rem}
+.bottone[disabled]{opacity:.5;cursor:not-allowed}
+.piede{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--riga)}
+.piede .bottone{flex:1;font-size:0.8667rem}
+.nota{color:var(--tenue);font-size:0.8333rem}
+
+/* comandi sulla mappa */
+.comandi-mappa{position:absolute;z-index:4;top:12px;right:12px;display:flex;gap:4px;background:var(--pannello);border:1px solid var(--riga);border-radius:12px;padding:4px}
+.comandi-mappa button{background:none;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:0.8667rem;min-height:34px}
+.comandi-mappa button.attivo,.comandi-mappa button[aria-pressed=true]{background:var(--riga)}
+.rete{position:absolute;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);background:var(--giallo);color:#222;padding:6px 12px;border-radius:999px;font-size:0.8667rem}
+
+/* scheda di destra */
+#scheda{position:absolute;z-index:6;right:12px;top:calc(26px + 2.3rem);bottom:12px;width:var(--larghezza-scheda);background:var(--pannello-pieno);border:1px solid var(--riga);
+  border-radius:var(--raggio);box-shadow:var(--ombra);overflow:auto;padding:16px}
+.chiudi{position:sticky;top:0;float:right;background:var(--riga);border:0;border-radius:50%;width:36px;height:36px;font-size:1.4667rem;cursor:pointer;line-height:1}
+#scheda h2{margin:0 0 4px;font-size:1.4rem;padding-right:40px}
+.etichetta{display:inline-block;font-size:0.8rem;border-radius:999px;padding:2px 9px;border:1px solid var(--riga);margin:0 4px 4px 0}
+.foto{width:100%;border-radius:10px;margin:10px 0;max-height:260px;object-fit:cover;background:var(--riga)}
+.credito{font-size:0.7333rem;color:var(--tenue);margin-top:-6px}
+.blocco{border-top:1px solid var(--riga);padding-top:10px;margin-top:12px}
+.blocco h3{font-size:1rem;margin:0 0 6px}
+.dati{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.dati dt{color:var(--tenue)}
+.dati dd{margin:0;overflow-wrap:anywhere}
+.azioni{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.misure{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.misura{background:var(--fondo);border:1px solid var(--riga);border-radius:10px;padding:8px}
+.misura small{display:block;color:var(--tenue);font-size:0.8rem}
+.misura b{font-size:1.2rem}
+.specie{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.specie figure{margin:0;background:var(--fondo);border:1px solid var(--riga);border-radius:10px;overflow:hidden}
+.specie img{width:100%;height:80px;object-fit:cover;display:block;background:var(--riga)}
+.specie figcaption{padding:4px 6px;font-size:0.8rem}
+.specie figcaption i{color:var(--tenue);display:block}
+.mesi{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;align-items:end;height:70px;margin:6px 0}
+.mesi span{background:var(--acqua);border-radius:3px 3px 0 0;min-height:2px}
+.mesi span.top{background:var(--sabbia)}
+.mesi-nomi{display:grid;grid-template-columns:repeat(12,1fr);font-size:0.6667rem;color:var(--tenue);text-align:center}
+.esito{padding:8px 10px;border-radius:10px;margin:6px 0;border:1px solid var(--riga)}
+.esito.si{border-color:var(--verde)} .esito.forse{border-color:var(--giallo)} .esito.no{border-color:var(--rosso)}
+.vicini li{margin:3px 0}
+.vicini button{background:none;border:0;color:var(--acqua);cursor:pointer;text-align:start;padding:2px 0;text-decoration:underline}
+
+/* quando andare */
+.animali{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;max-height:170px;overflow:auto;padding:2px}
+.riga-mese{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.classifica{list-style:none;padding:0}
+.classifica li{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:center;margin:5px 0}
+.barra{height:8px;background:var(--acqua);border-radius:4px}
+
+/* diario */
+.viaggio{border:1px solid var(--riga);border-radius:12px;padding:10px;margin:10px 0}
+.viaggio h3{margin:0 0 6px}
+.lista-controllo label{display:flex;gap:8px;align-items:center;margin:4px 0}
+.campi{display:grid;gap:8px}
+.campi label{display:grid;gap:4px}
+.campi label.spunta{display:flex;flex-direction:row;align-items:flex-start;gap:8px} .campi label.spunta input{flex:none;margin-top:2px}
+.confronto{width:100%;border-collapse:collapse;font-size:0.8667rem}
+.confronto th,.confronto td{border-bottom:1px solid var(--riga);padding:6px;text-align:start;vertical-align:top}
+
+/* finestra */
+.finestra{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
+.finestra[hidden]{display:none}
+.finestra-foglio{background:var(--pannello-pieno);border:1px solid var(--riga);border-radius:var(--raggio);max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:16px}
+.finestra-testa{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.finestra-testa h2{margin:0;font-size:1.2667rem}
+.toast{position:fixed;z-index:30;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--pannello-pieno);border:1px solid var(--acqua);padding:10px 16px;border-radius:18px;width:max-content;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;transition:transform .25s}
+.toast.visibile{transform:translateX(-50%)}
+.caricamento{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:var(--fondo);font-size:1.2rem}
+.caricamento[hidden]{display:none}
+.solo-telefono{display:none}
+.maplibregl-popup-content{background:var(--pannello-pieno);color:var(--testo)}
+.maplibregl-ctrl-attrib{font-size:0.7333rem}
+[dir=rtl] #pannello{left:auto;right:12px} [dir=rtl] #scheda{right:auto;left:12px} [dir=rtl] .comandi-mappa{right:auto;left:12px}
+[dir=rtl] .chiudi{float:left}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* telefono */
+@media (max-width:760px){
+  :root{--larghezza-pannello:auto}
+  #pannello{left:0;right:0;top:auto;bottom:0;height:50vh;border-radius:16px 16px 0 0;transition:transform .25s}
+  #pannello.chiuso{transform:translateY(100%)}
+  [dir=rtl] #pannello{right:0}
+  .solo-telefono{display:inline-block}
+  #chiudi-pannello{margin-inline-start:auto;background:var(--riga);border:0;border-radius:50%;width:36px;height:36px;font-size:1.4667rem}
+  #apri-pannello{position:absolute;z-index:4;left:50%;bottom:20px;transform:translateX(-50%);background:var(--acqua);color:#022033;border:0;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:var(--ombra)}
+  #scheda{left:0;right:0;top:auto;bottom:0;width:auto;height:62vh;border-radius:16px 16px 0 0}
+  [dir=rtl] #scheda{left:0}
+  .comandi-mappa{top:8px;right:8px;left:8px;justify-content:center}
+  .comandi-mappa button{padding:6px 8px}
+}
+
+/* punteggio di fiducia */
+.punteggio{font-size:0.9333rem;color:var(--tenue);margin:4px 0 8px}
+.punteggio b{font-size:2.2667rem;color:var(--acqua)}
+.voce-fiducia{border-bottom:1px solid var(--riga);padding:4px 0}
+.voce-fiducia summary{display:grid;grid-template-columns:1fr 90px 28px;gap:8px;align-items:center;cursor:pointer;font-size:0.9rem}
+.voce-fiducia ul{margin:6px 0;padding-inline-start:18px;font-size:0.8667rem}
+.barra-fondo{display:block;height:8px;background:var(--riga);border-radius:4px;overflow:hidden}
+.barra-fondo .barra{display:block;height:100%}
+
+/* foto, segni, livelli */
+.galleria{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.galleria a{position:relative;display:block;border-radius:8px;overflow:hidden;background:var(--riga);text-decoration:none}
+.galleria img{width:100%;height:95px;object-fit:cover;display:block}
+.galleria span{position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font-size:0.6667rem;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avviso-chip{border-color:var(--giallo)}
+.utili{border:1px solid var(--riga);border-radius:10px;padding:6px 10px;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.utili legend{padding:0 4px;color:var(--tenue);font-size:0.8667rem}
+.utili label{font-size:0.8667rem}
+#blocco-ricordo summary{cursor:pointer}
+
+/* comunità */
+.consigli{list-style:none;padding:0;margin:6px 0}
+.consigli li{border-top:1px solid var(--riga);padding:8px 0}
+.consigli p{margin:4px 0}
+.collegamento{background:none;border:0;color:var(--acqua);text-decoration:underline;cursor:pointer;padding:0;font-size:inherit}
+.condividi{border:1px solid var(--riga);border-radius:10px;padding:6px 10px}
+.condividi legend{padding:0 4px;color:var(--tenue);font-size:0.8667rem}
+
+/* centri: didattiche con la fonte, consigli prima di prenotare (23/12/2026) */
+.etichetta.forte{font-weight:600;border-color:var(--acqua)}
+.etichetta small{font-weight:400;opacity:.75;margin-inline-start:4px}
+.prima-di-prenotare ul{margin:6px 0;padding-inline-start:20px}
+.prima-di-prenotare li{margin:3px 0}
+.voce-centro{margin:8px 0}
+.voce-centro>dd{margin:0;overflow-wrap:anywhere}
+.voce-centro>b,.voce-centro>dt{display:block;font-size:0.8667rem;color:var(--tenue);font-weight:500;margin-bottom:4px}
+
+/* puntina dorata sul posto cercato nel mondo (come nell'Atlante Archeologico) */
+.puntina-dorata{display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.puntina-dorata .punta{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#ffe08a,#d4a017);border:2px solid #fff8;box-shadow:0 3px 10px #0008}
+.puntina-dorata b{order:-1;font-family:var(--font-titoli);font-size:0.8667rem;color:#ffe08a;text-shadow:0 1px 3px #000;margin-bottom:4px;white-space:nowrap}
+.puntina-dorata .onda{position:absolute;bottom:-6px;width:34px;height:12px;border-radius:50%;border:2px solid #ffd166;animation:onda 2s ease-out infinite}
+@keyframes onda{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.puntina-dorata .onda{animation:none}}
+
+#musica{min-width:36px;font-size:1.0667rem}
+#musica[aria-pressed="true"]{background:var(--acqua);color:#022}
+#musica.prepara{animation:pulsa 1s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){#musica.prepara{animation:none}}
+a.bottone{text-decoration:none;display:inline-block}
+
+/* ---------- ricerca con bandierina (ricerca.js, pezzo comune del Metodo Atlanti) ---------- */
+.cerca{position:relative;display:block;z-index:7}
+.tendina{position:absolute;z-index:6;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;max-height:60vh;overflow:auto;
+  background:var(--pannello-pieno);border:1px solid #ffd16673;border-radius:10px;box-shadow:0 8px 24px #0008}
+.tendina li[role=option]{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;border-top:1px solid #ffffff0f}
+.tendina li[aria-selected=true]{background:#36c5f026;box-shadow:inset 3px 0 0 var(--acqua)}
+@media (hover: hover){.tendina li[role=option]:hover{background:#36c5f026;box-shadow:inset 3px 0 0 var(--acqua)}}
+.tendina .capo{padding:5px 10px;font-size:0.8rem;color:var(--tenue);background:#0003}
+.tendina .chi{min-width:0;line-height:1.3}
+.tendina .chi em{color:var(--tenue);font-size:0.8667rem}
+.tendina .chi small{display:block;color:var(--tenue);font-size:0.8rem}
+.tendina .altrove{color:var(--sabbia);font-size:0.8667rem}
+.tendina mark{background:none;color:var(--sabbia);font-weight:700}
+.bandiera{flex:none;width:22px;text-align:center;font-size:1.2rem;line-height:1}
+.bandiera.sigla{font-size:0.6667rem;font-weight:700;border:1px solid var(--tenue);border-radius:3px;padding:2px 0}
+@media (max-width:760px),(max-height:500px){
+  .cerca input{font-size:16px;font-size:max(16px,1.0667rem);min-height:44px}   /* px fisso: sotto 16 px l'iPhone ingrandisce la pagina; max() cresce con Aa */
+}
+/* sul telefono il pannello sta in basso e scorre: la tendina sta nella pagina, subito sotto la casella, così non viene tagliata
+   né finisce fuori dallo schermo; lo scorrimento del pannello la porta in vista */
+@media (max-width:760px){.tendina{position:static;max-height:40vh}
+  #pannello:has(#cerca:focus){height:88vh}}  /* mentre si scrive il pannello sale: c'è posto per la tendina */
+
+/* ---------- «Portami lì» (portami.js, pezzo comune del Metodo Atlanti) ---------- */
+.portami{margin:8px 0}
+.portami-va{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:22px;text-decoration:none;min-height:44px;box-sizing:border-box;
+  background:var(--acqua);color:#022033!important;font-weight:700}
+@media (hover: hover){.portami-va:hover{filter:brightness(1.08)}}
+.portami-altre{margin-top:6px}
+.portami-nota{color:var(--sabbia)}
+
+/* ---------- «Vicino a me» (vicino.js, pezzo comune del Metodo Atlanti) ---------- */
+.vicino-a-me{min-height:44px}
+.vicino-a-me[aria-busy=true]{opacity:.7;cursor:progress}
+.distanza{float:right;color:var(--acqua);font-size:.85em;font-weight:700;margin-inline-start:8px}
+[dir=rtl] .distanza{float:left}
+.sei-qui{width:16px;height:16px;border-radius:50%;background:#2f8cff;border:3px solid #fff;box-shadow:0 0 0 0 #2f8cff99;animation:sei-qui 2s infinite}
+@keyframes sei-qui{70%{box-shadow:0 0 0 14px #2f8cff00}100%{box-shadow:0 0 0 0 #2f8cff00}}
+@media (prefers-reduced-motion:reduce){.sei-qui{animation:none;box-shadow:0 0 0 6px #2f8cff59}}
+
+/* ---------- giochi e carte (giochi.js, pezzo comune del Metodo Atlanti) ---------- */
+.giochi{position:fixed;z-index:8;top:12px;right:12px;bottom:12px;width:400px;overflow:auto;padding:18px;box-sizing:border-box;
+  background:var(--pannello-pieno);color:var(--testo);border:1px solid var(--acqua);border-radius:var(--raggio);box-shadow:var(--ombra)}
+[dir=rtl] .giochi{right:auto;left:12px}
+.giochi h2{margin:0 0 6px} .giochi h3{margin:10px 0 6px}
+.giochi button{font:inherit;color:var(--testo);background:var(--riga);border:1px solid transparent;border-radius:10px;padding:8px 12px;cursor:pointer;min-height:44px}
+@media (hover: hover){.giochi button:hover{border-color:var(--acqua)}}
+.giochi-suoni{float:right;margin-right:6px;min-width:34px}
+.giochi-suoni[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+ .giochi button:disabled{opacity:.6;cursor:default}
+.giochi.in-caccia{top:auto;bottom:12px;max-height:30vh}
+.giochi-chiudi{float:right;font-size:1.3333rem;width:44px;padding:0!important} [dir=rtl] .giochi-chiudi{float:left}
+.giochi-scelta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.giochi-scelta b{width:100%;font-size:0.8667rem;color:var(--tenue);font-weight:400}
+.giochi-scelta button[aria-pressed=true]{background:var(--acqua);color:#022033}
+.giochi-giorno{display:block;width:100%;text-align:start;margin:10px 0;border-color:var(--sabbia)!important}
+.giochi-elenco,.giochi-scelte{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.giochi-elenco button,.giochi-scelte button{min-height:52px;text-align:start}
+.giochi-scelte{grid-template-columns:1fr} .giochi-scelte button{font-size:1.0667rem}
+.giochi-conto{color:var(--tenue);font-size:0.8667rem;margin:0}
+.giochi-esito{font-size:1.3333rem;font-weight:700} .giochi-esito.si{color:var(--verde)} .giochi-esito.no{color:var(--corallo)}
+.indizi li{margin:4px 0}
+.album{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.giochi .carta{width:112px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
+  border-radius:10px;border:2px solid #6f8796;background:linear-gradient(160deg,#0d3d5c,#031a2b);color:#e8f7ff;padding:8px}
+.giochi .carta.piccola{width:86px;min-height:92px;font-size:0.8rem}
+.carta-rarita{font-size:0.7333rem;color:#9cc2d8}
+.carta-bandiera{font-size:1.6rem;line-height:1}
+.giochi .carta.r1{border-color:#36c5f0}
+.giochi .carta.r2{border-color:#c792ea;box-shadow:0 0 10px #c792ea66;background:linear-gradient(160deg,#3b2a5c,#120b24)}
+.giochi .carta.r3{border-color:#ffd58a;box-shadow:0 0 14px #ffd58a8c;background:linear-gradient(160deg,#6a4f16,#2a1d05)}
+.giochi .testo{border:0;background:none;text-decoration:underline;color:var(--acqua);padding:0;min-height:0}
+#apri-giochi[aria-busy=true]{opacity:.7;cursor:progress}
+@media (max-width:760px),(max-height:500px){
+  .giochi{top:auto;left:0;right:0;bottom:0;width:auto;max-height:85vh;border-radius:16px 16px 0 0}
+  [dir=rtl] .giochi{left:0;right:0}
+  .giochi.in-caccia{max-height:28vh}
+}
+.giochi-spiega{color:var(--tenue);border-inline-start:3px solid var(--acqua);padding-inline-start:10px}
+
+/* carte degli animali: la foto in cima alla carta */
+.giochi .carta-disegno{display:block;width:100%}
+.giochi .carta-disegno img{display:block;width:100%;height:64px;object-fit:cover;border-radius:6px}
+.giochi .carta.piccola .carta-disegno img{height:44px}
+.foto-specie{margin:0 0 10px} .foto-specie img{width:100%;max-height:300px;object-fit:cover;border-radius:10px}
+.foto-specie figcaption{font-size:0.8rem;color:var(--tenue);margin-top:4px}
+
+/* giochi: suoni nelle domande e domande in fila (dal modello del Metodo Atlanti, 23/12/2026) */
+.giochi-suono { margin: 8px 0; } .giochi-ascolta { min-height: 52px; width: 100%; font-size: 1.1rem; }
+.giochi-ascolta[aria-pressed=true] { background: var(--oro); color: var(--fondo); }
+.giochi-credito a { color: var(--tenue); }
+.giochi-fila button[disabled] { opacity: .55; } .giochi-numero { display: inline-block; min-width: 1.6em; border-radius: 50%; background: var(--oro); color: var(--fondo); font-weight: 700; text-align: center; }
+.giochi-fila-giusta { margin: 8px 0; padding-left: 1.6em; } .giochi-fila-giusta li { margin: 3px 0; }
+
+/* «Novità del mese» (novita.js, pezzo comune) */
+.apri-novita { position: relative; }
+.apri-novita.con-novita::after { content: ''; position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 6px var(--oro); }
+.novita { position: fixed; z-index: 8; top: 12px; right: 12px; bottom: 12px; width: 380px; overflow: auto; padding: 18px; background: var(--fondo); color: var(--testo, #f3ead8); border: 1px solid var(--oro); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.novita .chiudi { float: right; }
+.novita h3 { margin: 16px 0 4px; }
+.novita-voci { list-style: none; padding: 0; margin: 4px 0 10px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.novita-numeri { color: var(--tenue); margin: 2px 0 8px; }
+@media (max-width: 700px) { .novita { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 85vh; border-radius: 12px 12px 0 0; } }
+/* novità: i pulsanti del pezzo comune con i colori di questo atlante (le voci sono collegamenti, «Gioca» è un bottone) */
+.novita .testo{background:none;border:0;color:var(--acqua);text-decoration:underline;cursor:pointer;padding:2px 0;text-align:start;min-height:32px}
+.novita [data-nv=gioca]{background:var(--acqua);color:#022033;border:0;border-radius:10px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:40px;margin-inline-start:8px}
+.novita .chiudi{background:var(--pannello);color:var(--testo);border:1px solid var(--riga);border-radius:50%;width:40px;height:40px;cursor:pointer}
+.novita h3{text-transform:none}.novita h3::first-letter{text-transform:uppercase}   /* «desembre del 2026» → «Desembre del 2026», non «Desembre Del» */
+.novita-note li + li{margin-top:8px}
+.novita button:focus-visible{outline:2px solid var(--acqua);outline-offset:2px}
+.giochi .giochi-ascolta{background:var(--acqua);color:#022033;border:0;border-radius:10px;font-weight:700;cursor:pointer}.giochi .giochi-ascolta[aria-pressed=true]{background:var(--oro)}.giochi .giochi-ascolta:focus-visible{outline:2px solid var(--testo);outline-offset:2px}   /* bottone del suono con i colori dell atlante */
+/* classi proprie dei pezzi comuni (modello del Metodo, 23/12/2026): note dei giochi e piede delle Novità, bottoni che un tocco lento non seleziona */
+.giochi-credito a{color:var(--tenue)}
+.giochi-nota,.novita-piede{color:var(--tenue);font-size:.88rem;margin:8px 0 0}
+.novita-piede{margin-top:14px}
+.giochi button,.novita button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ---------- pezzi comuni del Metodo (24/12/2026): mezzi pubblici, collegamenti, affidabilità, ponte, «Tutto su questo posto» ---------- */
+.portami-mezzi { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 22px; text-decoration: none; min-height: 44px;
+  border: 1px solid var(--oro); color: var(--oro) !important; margin-left: 4px; }
+.portami-altre { margin-top: 6px; }
+.portami-nota { color: #f0c27a; }
+/* ---------- collegamenti e «Correggi alla fonte» (collegamenti.js) ---------- */
+.collegamenti a, .correggi a { white-space: nowrap; }
+.correggi { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--oro); background: rgba(54, 197, 240, .06); border-radius: 0 8px 8px 0; }
+.correggi p { margin: 2px 0; }
+/* ---------- «Affidabilità visibile» (affidabilita.js): il livello si dice anche a parole, non solo col colore ---------- */
+.affidabilita { margin: -4px 0 10px; font-size: .85rem; color: var(--tenue); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.affidabilita-segno { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--tenue); }
+.affidabilita-alta .affidabilita-segno { background: #8fd17a; } .affidabilita-media .affidabilita-segno { background: #e8c873; } .affidabilita-bassa .affidabilita-segno { background: #e88a6a; }
+/* ---------- «Nei dintorni, dagli altri atlanti» (ponte.js): il colore di ogni atlante arriva da style="--ponte-colore:#…" ---------- */
+.ponte-blocco { margin: 16px 0; padding-top: 10px; border-top: 1px solid rgba(232, 200, 115, .25); }
+.ponte-blocco h3 { color: var(--oro); font-size: 1rem; margin: 0 0 8px; }
+.ponte-gruppo { --ponte-colore: var(--oro); margin: 8px 0; padding: 6px 10px; background: var(--riga); border-left: 3px solid var(--ponte-colore); border-radius: 6px; }
+.ponte-atlante { margin: 0 0 4px; font-size: 0.8667rem; color: var(--ponte-colore); letter-spacing: .03em; }
+.ponte-voci { list-style: none; margin: 0; padding: 0; }
+.ponte-voci li { padding: 3px 0; }
+#scheda .ponte-voci a { color: var(--testo); text-decoration-color: var(--ponte-colore); }
+.ponte-km { color: var(--tenue); font-size: 0.8rem; white-space: nowrap; }
+.ponte-assaggio { opacity: .85; }
+.ponte-disponibile { margin: 4px 0 0; color: var(--ponte-colore); font-size: 0.8667rem; font-weight: 700; }
+.ponte-offerta { margin: 8px 0 0; color: var(--oro); font-size: 0.8667rem; text-align: center; }
+/* «Tutto su questo posto» (posto.js) — colore dell'atlante da --oro */
+.posto { margin: 12px 0; border: 1px solid rgba(232, 200, 115, .35); border-color: color-mix(in srgb, var(--oro) 35%, transparent); border-radius: 10px; background: rgba(0, 0, 0, .18); }
+.posto > summary { cursor: pointer; padding: 10px 12px; font-family: var(--font-menu); color: var(--oro); list-style: none; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; }
+.posto > summary::-webkit-details-marker { display: none; }
+.posto > summary::before { content: '▸'; transition: transform .2s; }
+.posto[open] > summary::before { transform: rotate(90deg); }
+.posto > summary:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.posto-corpo { padding: 0 12px 10px; }
+.posto-parte { padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.posto-titolo { margin: 0 0 4px; font-size: 0.9333rem; font-weight: 600; color: var(--oro); font-family: inherit; }
+.posto-testo { margin: 0 0 4px; font-size: 0.9333rem; line-height: 1.45; }
+.posto-link, .posto-sedia, .posto-fonte { margin: 2px 0; font-size: 0.9333rem; }
+.posto-fonte, .posto-attesa, .posto-vuoto { color: var(--tenue); font-size: 0.8rem; }
+.posto a { color: var(--oro); }
+.posto-giorni { display: flex; gap: 6px; margin: 4px 0; padding: 0; list-style: none; overflow-x: auto; }
+.posto-giorno { flex: 1 0 52px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 8px; background: rgba(255, 255, 255, .05); font-size: 0.8667rem; }
+.posto-quando { color: var(--tenue); text-transform: capitalize; }
+.posto-cielo { font-size: 1.3333rem; line-height: 1; }
+.posto-gradi small { color: var(--tenue); }
+.posto-pioggia { font-size: 0.7333rem; color: var(--tenue); }
+.posto-specie { margin: 2px 0; padding-left: 18px; font-size: 0.9333rem; }
+.posto-specie i { color: var(--tenue); font-size: 0.8rem; }
+
+/* ---------- «Relitti nel tempo» (punto 40, 25/12/2026): barre per decennio di affondamento ---------- */
+.tempo-barre{display:flex;align-items:flex-end;gap:2px;height:64px;margin:8px 0 4px;padding:0 2px;border-bottom:1px solid var(--riga)}
+.tempo-barre button{flex:1 1 0;min-width:4px;padding:0;border:0;border-radius:3px 3px 0 0;background:var(--riga);cursor:pointer}
+.tempo-barre button:focus-visible{background:var(--tenue);outline:none}
+@media (hover: hover){.tempo-barre button:hover{background:var(--tenue)}}
+.tempo-barre button.dentro{background:var(--oro)}
+.tempo input[type=range]{flex:1;accent-color:var(--oro)}
+.tempo output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.vecchia-nota{border-left:3px solid var(--giallo);padding:6px 10px;margin:4px 0 8px;font-size:.92em}
+textarea:disabled{opacity:.55;cursor:not-allowed}
+
+/* ---------- Telefono: ricerca sempre in vista, comandi della mappa in un solo menu (Metodo Atlanti, punto 21) ---------- */
+#barra-telefono{display:none}
+@media (max-width:760px){
+  #barra-telefono{display:block;position:absolute;z-index:6;top:8px;left:8px;right:8px}
+  #barra-telefono .cerca{margin:0}
+  #barra-telefono .cerca input{width:100%;font-size:16px;font-size:max(16px,1.0667rem);min-height:44px;box-shadow:var(--ombra);background:var(--pannello-pieno)}   /* px fisso: casella a 16 px per l'iPhone */
+  #barra-telefono .tendina{position:absolute;max-height:45vh;background:var(--pannello-pieno)}
+  .comandi-mappa{top:60px;top:calc(18px + max(44px, 1.0667rem + 32px));left:auto;right:8px;flex-direction:column;align-items:stretch}   /* sotto la ricerca anche col testo grande (Aa) */
+  [dir=rtl] .comandi-mappa{right:auto;left:8px}
+  .comandi-mappa button{min-height:44px;padding:6px 14px}
+  .comandi-mappa:not(.aperti) button:not(#apri-comandi){display:none}
+  .comandi-mappa:not(.aperti){padding:0;border-radius:999px}
+  #apri-comandi{font-weight:700}
+  .comandi-mappa.aperti #apri-comandi{background:var(--riga)}
+}
+.disaccordo{border-left:3px solid var(--giallo);padding:6px 10px;margin:6px 0 10px;font-size:.92em}
+.disaccordo ul{margin:4px 0 0;padding-inline-start:18px}
+
+/* Disegni originali a tema (Metodo Atlanti, punto 25, 25/12/2026): fatti da strumenti/disegni.py, nessuna immagine di altri.
+   Una scena per tipo di luogo dove la scheda non ha foto, le onde sotto il titolo del pannello, l'àncora alla fine della scheda. */
+.disegno-tipo { width: 100%; aspect-ratio: 16 / 5; margin: 10px 0; border-radius: 10px; background: #031a2b center / cover no-repeat; pointer-events: none; }
+.disegno-tipo.t-s { background-image: url("lib/decori/tipo-s.svg"); }
+.disegno-tipo.t-l { background-image: url("lib/decori/tipo-l.svg"); }
+.disegno-tipo.t-g { background-image: url("lib/decori/tipo-g.svg"); }
+.disegno-tipo.t-r { background-image: url("lib/decori/tipo-r.svg"); }
+.disegno-tipo.t-c { background-image: url("lib/decori/tipo-c.svg"); }
+#pannello header::after { content: ""; display: block; height: 14px; margin: 2px -16px -4px; background: url("lib/decori/onde.svg") left center / 160px 14px repeat-x; pointer-events: none; }
+#scheda-corpo::after { content: ""; display: block; height: 60px; margin: 18px auto 6px; background: url("lib/decori/finale.svg") center / 120px 60px no-repeat; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .disegno-tipo { transition: opacity .3s; } }
+
+/* nomi propri nella loro lingua (classe notranslate): direzione presa dal nome stesso, così «"Mignonette"» non perde le virgolette in arabo */
+.notranslate { unicode-bidi: plaintext; }
+
+/* «I miei ricordi» (ricordi.js) e «Prima di andare» (avvertenze.js), pezzi comuni del Metodo Atlanti (26/12/2026) */
+.ricordi { margin: 12px 0; padding-top: 8px; border-top: 1px solid var(--riga); }
+.ricordi h3 { color: var(--oro); font-size: 1rem; margin: 0 0 4px; }
+.ricordi p { margin: 4px 0; }
+.ricordi-bottoni { display: flex; flex-wrap: wrap; gap: 8px; }
+.ricordi-bottoni button { min-height: 44px; background: transparent; color: var(--testo); border: 1px solid var(--riga); border-radius: 10px; padding: 5px 12px; font: 700 0.8667rem var(--font); cursor: pointer; }
+.ricordi-bottoni button:first-child { background: var(--acqua); color: #022033; border-color: var(--acqua); }
+.ricordi-bottoni button[disabled] { opacity: .5; cursor: not-allowed; }
+.avvertenze, .avvertenze-zona { margin: 10px 0; padding: 8px 12px; border-inline-start: 3px solid var(--oro); border-radius: 6px; background: rgba(0, 0, 0, .18); font-size: 0.9333rem; line-height: 1.45; }
+:root.chiaro .avvertenze, :root.chiaro .avvertenze-zona { background: rgba(0, 0, 0, .05); }
+.avvertenze strong { color: var(--oro); }
+.avvertenze p { margin: 4px 0 0; }
+/* grandezza del testo (testo.js, «Aa»): 15 px di base; la percentuale rispetta la scelta fatta nel browser */
+html { font-size: calc(93.75% * var(--aa, 1)); }
+/* ---------- facile da usare per tutti (punto 47, 26/12/2026; dal modello del Metodo) ---------- */
+.testata-comandi { display: flex; gap: 8px; align-items: center; } .testata-comandi .lingua { flex: 1; min-width: 0; }
+.aa-bottone { min-width: 44px; min-height: 44px; font-weight: 700; background: transparent; color: var(--testo); border: 1px solid var(--riga); border-radius: 10px; cursor: pointer; }
+.maplibregl-map { font-size: .8rem; line-height: 1.5; }
+.maplibregl-ctrl-attrib a { text-decoration: underline; }   /* un collegamento non si riconosce solo dal colore */
+@media (pointer: coarse) {   /* con le dita: 44 × 44 */
+  button, select, summary, input:not([type=checkbox]):not([type=radio]), .bottone { min-height: 44px; }
+  button, select { min-width: 44px; }
+  .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+  .maplibregl-ctrl-attrib-button { width: 44px !important; height: 44px !important; min-height: 44px; background-size: 24px; background-position: center; background-repeat: no-repeat; }
+  .maplibregl-ctrl-attrib.maplibregl-compact { min-height: 44px; }
+  .collegamenti a, .portami-altre a, .fonti a, .crediti a { display: inline-block; padding: 13px 4px; min-width: 44px; text-align: center; box-sizing: border-box; }   /* Waze largo 44 (modello) */
+  label.spunta { display: flex; align-items: center; min-height: 44px; cursor: pointer; }   /* filtri: tutta la riga si tocca */
+  /* nell'atlante: bottoni piccoli, gettoni dei filtri, «Tutti gli anni», caselle e collegamenti della scheda (collaudo del 26/12/2026) */
+  .bottone.piccolo, .gettone, #tempo-tutti, label.bottone { min-height: 44px; }
+  input[type=checkbox], input[type=radio] { width: 24px; height: 24px; margin: 10px 8px 10px 0; vertical-align: middle; }
+  #scheda-corpo li a, #scheda-corpo .nota a, #scheda-corpo p > a:only-child, #blocco-wiki a, #finestra-corpo li a, .maplibregl-ctrl-attrib a { display: inline-block; padding: 6px 2px; min-height: 24px; box-sizing: border-box; }
+}
+/* testo grande (Aa, 150 %) e telefono: ogni bottone resta raggiungibile. Il pannello intero scorre quando non c'è posto; le linguette e il piede vanno a capo invece di tagliare o sovrapporre le scritte */
+#pannello { overflow: hidden auto; } #pannello > * { flex-shrink: 0; } #pannello > .vista { flex-shrink: 1; min-height: 160px; }
+.linguette { flex-wrap: wrap; } .linguette button { min-width: min-content; }
+.piede { flex-wrap: wrap; } .piede .bottone { flex: 1 1 auto; min-width: min-content; }
+/* «Percorsi guidati» (percorsi.js, punto 50): riquadro sopra la mappa, coi colori dell'atlante */
+.percorsi { position: fixed; z-index: 8; top: 12px; right: 12px; bottom: 12px; width: 25rem; max-width: calc(100vw - 24px); box-sizing: border-box; overflow: auto; padding: 18px;
+  background: var(--pannello-pieno); color: var(--testo); border: 1px solid var(--riga); border-radius: var(--raggio); box-shadow: var(--ombra); }
+.percorsi[hidden] { display: none; }
+.percorsi h2 { margin: 0 0 6px; font-family: var(--font-titoli); }
+.percorsi button { font: inherit; font-family: var(--font-menu); background: transparent; color: var(--testo); border: 1px solid var(--riga); border-radius: 10px; padding: 8px 12px; min-height: 44px; cursor: pointer; }
+.percorsi .chiudi { float: right; min-width: 44px; } [dir=rtl] .percorsi .chiudi { float: left; }
+.percorsi .avanti { background: var(--acqua); color: #022033; border-color: var(--acqua); font-weight: 700; }
+.percorsi-nota { color: var(--tenue); font-size: .93rem; margin: 6px 0; } .percorsi a { color: var(--acqua); text-decoration: underline; }
+.percorsi-comandi { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.percorsi-elenco { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.percorsi-elenco button { width: 100%; text-align: start; } .percorsi-elenco small { display: block; color: var(--tenue); font-size: .9rem; }
+.percorsi.in-viaggio { top: auto; }
+@media (max-width: 760px) {
+  .percorsi { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-width: none; max-height: 80vh; border-radius: 16px 16px 0 0; }
+  .percorsi.in-viaggio { max-height: 55vh; }
+}
+
+.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: var(--sotto, 0px) !important; }   /* sul telefono mai dietro il pannello o la scheda: le attribuzioni sono dovute per licenza */
+@media (max-width:760px){ .maplibregl-ctrl-attrib{font-size:min(0.7333rem,14px)} }   /* px fisso: tetto a 14 px (cresce da 11 fino a lì), così col testo al 200 % le attribuzioni restano sotto ricerca e «Mappa» anche a scheda aperta; lo zoom del browser le ingrandisce lo stesso */
+.mappa-stretta .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{display:none}   /* zoom e bussola non finiscono sotto «Mappa» (app.js, spazioPannello) */
+.senza-bussola .maplibregl-ctrl-bottom-right .maplibregl-ctrl-compass{display:none}
+/* «Raddrizza la mappa» (globo.js, pezzo comune): coi colori dell'atlante, 44 px col dito */
+.globo-raddrizza{position:absolute;z-index:3;min-height:44px;padding:0 16px;border-radius:22px;font-family:var(--font-menu);font-size:.95rem;line-height:1.2;white-space:nowrap;
+  background:var(--pannello-pieno);color:var(--testo);border:1px solid var(--acqua);box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:pointer}
+.globo-raddrizza:focus-visible{outline:3px solid var(--acqua);outline-offset:2px}
+.globo-raddrizza[hidden]{display:none}
